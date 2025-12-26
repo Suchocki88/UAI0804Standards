@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 8.4 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a5276;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #1a5276;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #2980b9;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #1a5276;
+        }
+        .standard-section h2 {
+            color: #1a5276;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #2980b9;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #1a5276;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 8.4: Power and AI</div>
+            <div class="lesson-info">Chapter 8: Looking Forward | Discussion Day | Structural Analysis of Power</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> This lesson examines how power operates around AI systems through six present-day vignettes representing different positions in the AI landscape: The Founders (successful entrepreneurs), The Almost (talented founder who failed due to structural barriers), The Displaced (worker whose industry transformed), The Advocate (congresswoman fighting for regulation), The Insider (company researcher with doubts), and The Invisible (data labeler in Nairobi). Students develop structural analysis skills—understanding outcomes through incentives, resources, and institutional design rather than individual intent. Key concepts include concentration of power (how capital, data, and infrastructure requirements concentrate AI development), diffuse responsibility (why accountability becomes difficult when change emerges from distributed decisions), leverage at different scales (individual, collective, institutional, capital-based), and the relationship between merit and structural advantage. Through three-level discussions and synthesis questions, students examine where meaningful leverage over AI development actually exists and how current power structures shape possible futures.
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses economics, government, and English language arts standards through structural analysis of power dynamics around AI development and deployment.
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ECON.113.41.c.7</div>
+                        <div class="standard-description">Analyze the roles of various economic institutions, including corporations, in a market economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The Founders and The Almost vignettes analyze how corporations operate in AI markets—how capital access, investor incentives, and acquisition dynamics shape which companies succeed. Students examine how economic institutions (venture capital, tech companies) determine outcomes independent of product quality.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ECON.113.41.c.12</div>
+                        <div class="standard-description">Analyze the impact of various economic factors on the labor market.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Marcus (The Displaced) and Grace (The Invisible) illustrate AI's impact on labor markets—displacement of skilled workers and global distribution of low-wage data labor. Discussion questions examine what happens when technology transforms entire categories of work.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.9</div>
+                        <div class="standard-description">Analyze how interest groups and lobbying influence public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's story directly addresses lobbying: "They employ a lobbying firm that has helped defeat three regulatory bills." Students analyze how concentrated economic power translates to political influence through lobbying, campaign funding, and opinion-shaping.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions on politically sensitive topics (wealth concentration, labor displacement, regulatory capture) require meaningful discourse. Students practice structural analysis while respecting diverse perspectives on contested questions.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses history-social science and English language arts standards through analysis of economic structures and power dynamics.
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.6</div>
+                        <div class="standard-description">Compare the effects of different economic policies on the economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Level 2 discussion questions examine policy responses to AI-driven change: UBI, work redistribution, automation taxes, data rights. Students compare how different policy approaches would affect workers like Marcus, companies like Elena's, and laborers like Grace.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.6.3</div>
+                        <div class="standard-description">Explain how interest groups participate in politics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's vignette shows interest group participation: lobbying firms defeating bills, industry groups funding opponents, opinion pieces labeling her a "technophobe." Students analyze the mechanisms through which economic interests shape political outcomes.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions require effective collaboration on contested topics. Students analyze structural factors across six vignettes, building on each other's observations while maintaining focus on systems rather than individual blame.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses civics, economics, and English language arts standards through structural analysis of power and economic systems.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.11</div>
+                        <div class="standard-description">Analyze the influence of special interest groups on the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The Founders employ lobbyists who "helped defeat three regulatory bills." The Advocate faces "intense" lobbying—"every bill she introduces gets watered down or killed." Students analyze how concentrated economic interests influence political processes around AI regulation.</div>
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.E.1.11</div>
+                        <div class="standard-description">Explain how the distribution of income and wealth affects the economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The six vignettes illustrate wealth distribution: founders worth $40 billion, data labelers earning $2.50/hour, displaced workers losing professional identity. Discussion questions ask what determines whether AI productivity gains flow to workers, owners, or the public.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Synthesis and reflection questions require presenting structural analysis with evidence from multiple vignettes. Students must organize arguments about where leverage exists, supporting claims with specific details from the stories.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses social studies and English language arts standards through analysis of economic systems and power structures.
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A.2</div>
+                        <div class="standard-description">Identify, describe, and evaluate multiple perspectives on a given historical experience.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Six vignettes present six perspectives on the same system: successful founders, failed founder, displaced worker, political advocate, insider with doubts, invisible laborer. Students evaluate how the same structural dynamics produce radically different experiences based on position.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A.5</div>
+                        <div class="standard-description">Detect possible limitations in the historical record based on evidence collected from different kinds of sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Grace's invisibility raises questions about whose perspectives are typically recorded. AI development narratives focus on "brilliant engineers and breakthrough algorithms"—not data labelers. Students consider what's missing from dominant narratives about technological change.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions move from foundational analysis (who can build at scale?) through policy exploration (UBI, work redistribution) to deep examination of power asymmetry and agency. Students build on each other's structural analysis.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses civics/government, economics, and reading/writing standards through analysis of power structures and economic systems.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.2.12.B</div>
+                        <div class="standard-description">Analyze strategies used to resolve conflicts in society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson examines different strategies for addressing AI-driven conflicts: regulatory reform (Alina), inside advocacy (David), opting out, collective action. Students analyze which strategies appear effective and which face structural barriers.</div>
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">6.2.12.G</div>
+                        <div class="standard-description">Evaluate various economic theories and their impact on economic policies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Level 2 discussions examine economic theories underlying policy responses: UBI (assumptions about work and value), automation taxes (assumptions about productivity and distribution), market-based approaches (assumptions about innovation and competition).</div>
+                    </div>
+                    
+                    <h3>Reading, Writing, Speaking, and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Tiered discussions require effective collaboration on politically sensitive economic topics. Students analyze power structures while maintaining productive discourse and building on diverse perspectives.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses social science and English language arts standards through structural analysis of economic and political power.
+                    </div>
+                    
+                    <h3>Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.EC.1.9-12</div>
+                        <div class="standard-description">Analyze how economic decisions are made.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze economic decision-making across positions: investor decisions about which startups to fund (Priya's story), company decisions to ship products despite safety concerns (David's story), client decisions to use AI over human illustrators (Marcus's story).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.6.9-12</div>
+                        <div class="standard-description">Analyze how individuals and groups shape public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's story shows individual efforts to shape policy facing structural barriers. Elena and James's lobbying shows how concentrated economic interests shape policy. Students analyze asymmetries in capacity to influence public policy.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.SL.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students engage in structured collaborative discussions analyzing power structures, synthesizing across multiple vignettes, and examining where leverage exists at different scales.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses government, economics, and English language arts standards through analysis of power concentration and economic structures.
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.20</div>
+                        <div class="standard-description">Analyze the role of individuals, groups and institutions in shaping public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Six vignettes show different capacities to shape policy: founders with lobbying power, congresswoman with formal authority but limited effectiveness, insider with access but constraints, worker with neither access nor power. Students analyze what determines influence.</div>
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ECON.15</div>
+                        <div class="standard-description">Explain how economic institutions operate in market economies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze how venture capital, tech corporations, and labor markets operate: why investors fund scale over values (Priya), why companies acquire competitors (Elena/James), why essential labor remains undercompensated (Grace).</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions require effective collaboration on contested economic and political topics, building arguments from vignette evidence while maintaining productive discourse.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses economics, government/civics, and English language arts standards through structural analysis of power and economic systems.
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSEIN3</div>
+                        <div class="standard-description">Explain how markets operate in an international setting.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Grace's story illustrates international labor markets: data labeling work in Nairobi training systems built in San Francisco, value flowing to shareholders in wealthy countries while wages remain $2.50/hour. Students analyze global distribution of AI-related gains.</div>
+                    </div>
+                    
+                    <h3>Government/Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG7</div>
+                        <div class="standard-description">Demonstrate knowledge of how interest groups participate in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze interest group participation: lobbying firms defeating regulatory bills, industry groups funding opponents, opinion-shaping through media. The contrast between Alina's formal power and Elena/James's economic power illustrates interest group effectiveness.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Tiered discussions require collaborative analysis of power structures across six perspectives, building structural arguments while engaging productively with contested questions about wealth, labor, and political influence.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses civics/economics and English language arts standards through analysis of economic power and political structures.
+                    </div>
+                    
+                    <h3>Civics and Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.E.2.3</div>
+                        <div class="standard-description">Analyze the role of markets in determining prices and allocating scarce goods and services.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson examines how markets allocate AI-related resources: capital flowing to scale-focused startups rather than ethical alternatives, labor compensation reflecting market power rather than essential contribution, prices set by those controlling infrastructure.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.4.4</div>
+                        <div class="standard-description">Analyze the role of interest groups and political parties in North Carolina and the United States.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's vignette directly illustrates interest group influence: lobbying defeating bills, industry groups funding opponents. Students analyze how economic interests translate to political power through organized advocacy.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students participate in structured discussions analyzing power, synthesizing across vignettes, and examining contested questions about regulation, labor, and economic distribution.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses economics, civics, and English language arts standards through structural analysis of power and economic systems.
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">E1.1.1</div>
+                        <div class="standard-description">Explain how scarcity, opportunity costs, and incentives affect decisions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze how incentives shape decisions across the system: investor incentives favoring scale (affecting Priya), competitive incentives overriding safety (affecting David), cost incentives replacing human labor (affecting Marcus), wage differentials creating global labor flows (affecting Grace).</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.3.2</div>
+                        <div class="standard-description">Describe the role of interest groups in public policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The contrast between Alina (formal political power, limited effectiveness) and Elena/James (economic power, lobbying influence) illustrates how interest groups operate and how economic resources translate to political influence.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions require effective collaboration analyzing complex economic and political structures while building arguments from textual evidence across six vignettes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses economics, government, and English standards through analysis of power concentration and economic structures.
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">EPF.9</div>
+                        <div class="standard-description">The student will demonstrate knowledge of how governments influence the economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's story shows government attempting to influence AI development through regulation, disclosure requirements, and transition support—and the limits of that influence when facing concentrated economic interests and lobbying.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.9</div>
+                        <div class="standard-description">The student will demonstrate knowledge of the role of interest groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze interest group dynamics: tech company lobbying defeating regulatory bills, industry groups funding opponents of reform, the asymmetry between economic power (Elena/James) and formal political power (Alina).</div>
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Small group discussions and synthesis presentations require planned oral contributions analyzing structural factors, comparing vignettes, and presenting conclusions about where leverage exists.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses social studies and English language arts standards through structural analysis of economic and political power.
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students deliberate public issues including AI regulation, labor displacement, wealth concentration, and global labor practices. Discussion questions examine policy responses (UBI, automation taxes, work redistribution) as contested public issues.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">E2.11-12.3</div>
+                        <div class="standard-description">Analyze how economic incentives influence choices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson centers on how economic incentives shape choices: investor incentives (funding scale over values), company incentives (shipping despite safety concerns), client incentives (choosing AI over human labor), structural incentives (value flowing to capital rather than labor).</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions require effective collaboration on contested topics about power, wealth, and political economy, building structural analysis from vignette evidence.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 addresses economics, government, and English language arts standards through analysis of power structures and economic systems.
+                    </div>
+                    
+                    <h3>Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">E.5</div>
+                        <div class="standard-description">Evaluate the role of government in a market economy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Alina's story illustrates government's role—and limits—in regulating AI markets. Students evaluate why government intervention faces barriers (lobbying, campaign funding, regulatory capture) despite formal authority.</div>
+                    </div>
+                    
+                    <h3>U.S. Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">USG.4.3</div>
+                        <div class="standard-description">Analyze the influence of special interest groups on the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students analyze special interest influence: Elena and James's lobbying firm defeating bills, industry groups funding Alina's opponents, the mechanisms through which economic power translates to political outcomes.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students participate in tiered discussions analyzing structural factors, comparing positions in the AI system, and examining where meaningful leverage exists.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 strongly aligns with speaking and listening standards for collaborative discussion and standards addressing analysis of complex texts and arguments.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 11-12 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Three-level discussions (Foundation, Exploration, Deep Dive) require effective collaboration on complex topics. Students analyze six vignettes representing diverse positions, build on each other's structural analysis, and express conclusions about power, leverage, and accountability.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students engage with substantial preparatory content: six vignettes (~2,100 words), structural synthesis, and framing questions. Reflection questions require detailed engagement with specific textual evidence from multiple vignettes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.C</div>
+                        <div class="standard-description">Propel conversations by posing and responding to questions that probe reasoning and evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Discussion questions explicitly probe reasoning: "What structural factors explain these outcomes?" "Where does meaningful leverage actually exist?" "What determines whether gains flow to workers, owners, or the public?" Students must support claims with evidence from vignettes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.3</div>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students evaluate reasoning about complex economic and political claims. The lesson distinguishes structural explanations (evidence-based) from individual explanations (often assumption-based), teaching students to identify when claims are grounded in mechanisms versus assumptions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence, conveying a clear and distinct perspective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Synthesis and reflection questions require presenting structural analysis with evidence from multiple vignettes. Students must convey clear perspectives on where leverage exists, how responsibility diffuses, and what explains different outcomes.</div>
+                    </div>
+                    
+                    <h3>Reading Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.6</div>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text in which the rhetoric is particularly effective.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The vignettes are deliberately constructed to present structural analysis without villains or heroes. Students analyze how this rhetorical choice—making all six characters sympathetic while showing structural constraints—serves the lesson's analytical purpose.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 aligns with ISTE standards for digital citizenship, particularly standards addressing ethical use of technology, understanding technology's societal impact, and navigating digital systems.
+                    </div>
+                    
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson examines ethical dimensions of technology systems: Elena and James acquiring competitors and shutting them down, David watching safety concerns get overridden, Grace's invisible and undercompensated labor. Students consider what ethical behavior means within structural constraints.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.c</div>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson raises questions about intellectual property in AI: Priya's patents acquired and shelved, the data that Grace labels becoming the property of companies rather than data creators. Students examine how IP rights operate in AI development.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.c</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Small group discussions require constructive contribution analyzing power structures. Students take different analytical angles (economic, political, individual) and synthesize toward common understanding of where leverage exists.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.d</div>
+                        <div class="standard-description">Students explore local and global issues and use collaborative technologies to investigate solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Grace's story illustrates global dimensions of AI systems—labor in Nairobi training systems in San Francisco. Discussion questions examine global and local dimensions: What happens to workers when industries transform? Where does value flow? What policy responses are proposed?</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 aligns with CSTA standards addressing impacts of computing on society, ethical considerations, and understanding how computing affects different populations.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Six vignettes evaluate AI's impacts across dimensions: personal (Marcus's identity loss, David's moral conflict), ethical (safety tradeoffs, invisible labor), social (class stratification, power concentration), economic (wealth concentration, labor displacement), and cultural (what work means, how value is recognized).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Priya's story illustrates attempting to build more equitable systems (privacy-preserving architecture) and the structural barriers preventing those systems from succeeding. Students examine what prevents equity-focused alternatives from competing.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson examines beneficial and harmful effects: useful products (200 million satisfied users) alongside concentration of power, displacement of workers, invisible labor, and regulatory capture. Students evaluate tradeoffs rather than reaching simple conclusions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have transformed the world might impact diverse populations differently.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Six vignettes show differential impacts on diverse populations: founders (wealth), talented outsiders (structural barriers), skilled workers (displacement), political advocates (limited leverage), insiders (constrained influence), global laborers (invisible contribution). Students analyze what determines these different impacts.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 8.4 strongly aligns with C3 Framework standards for economic decision-making, civic participation, and evaluating sources and evidence about complex systems.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson's central questions reflect enduring issues in economics and political science: Who benefits from technological change? How does economic power translate to political influence? Where does accountability lie when change is distributed? How can democratic societies govern powerful private actors?</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson uses narrative vignettes as sources for structural analysis. Students learn that individual stories, when analyzed structurally, reveal systemic patterns—and that whose stories get told (founders vs. data labelers) shapes what we understand about systems.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Central to the lesson. Investor incentives favor scale over ethics (affecting Priya). Competitive incentives override safety (affecting David's company). Cost incentives replace human labor (affecting Marcus). Wage arbitrage creates global labor flows (affecting Grace). Each vignette shows incentives shaping outcomes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.2.9-12</div>
+                        <div class="standard-description">Use marginal benefits and marginal costs to construct an argument for or against an approach or solution to an economic issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Level 2 discussions examine costs and benefits of policy responses: UBI (benefits of income security vs. costs of funding and potential disincentives), automation taxes (benefits of revenue for transition support vs. costs of potentially slowing innovation), work redistribution (benefits of spreading employment vs. costs to productivity).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.6.9-12</div>
+                        <div class="standard-description">Critique relationships among governments, civil society, and economic markets.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> The lesson centers on these relationships: Elena and James (economic market power) vs. Alina (government authority) vs. David (civil society insider) vs. Grace (global labor market). Students critique how these relationships determine who shapes AI development and who bears its costs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.13.9-12</div>
+                        <div class="standard-description">Evaluate public policies in terms of intended and unintended outcomes, and related consequences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Discussion questions examine policy outcomes: regulatory efforts that get "watered down or killed," disclosure requirements as small victories, the gap between policy intent and structural outcomes. Students evaluate why policies often produce unintended consequences when facing concentrated opposition.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to revise or strengthen claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Reflection questions require drawing evidence from multiple vignettes: comparing Elena/James and Priya to analyze merit vs. structure, connecting Marcus's "no plan" to David's safety concerns to analyze diffuse responsibility, synthesizing across all six to evaluate where leverage exists.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students construct structural arguments using evidence from six vignettes while acknowledging complexity: leverage exists at multiple levels but not equally; merit matters but structure matters more; change is possible but faces real barriers. The lesson models acknowledging evidentiary limits.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Students use economic lenses (incentives, markets, distribution), political lenses (power, lobbying, regulation), and sociological lenses (labor, identity, invisibility) to understand AI's impacts at local (Marcus's displacement), regional (Alina's district), and global (Grace's labor) scales.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 8.4 Alignment:</strong> Level 3 discussions explicitly assess options: "At what levels does meaningful leverage exist: individual, collective, institutional, or state? Which levels appear least effective, and why?" Alina's insight—"I can't win alone. That's different"—points toward collective action as potentially more effective than individual action.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
